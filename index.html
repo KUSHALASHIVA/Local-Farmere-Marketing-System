@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santhe Direct – Local Farmer Market Information System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f5ef;--card:#fff;--ink:#16241c;--mute:#5b6b61;--blue:#1c4a9e;--blueink:#fff;--red:#c8312a;--green:#237a45;--gold:#f2a900;--line:#d6ddd3;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#18261e;--ink:#e8f0e9;--mute:#9bb0a2;--blue:#2c5cb8;--red:#ff6a5f;--green:#4cc27a;--line:#2b3d32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a14;--card:#18261e;--ink:#e8f0e9;--mute:#9bb0a2;--blue:#2c5cb8;--red:#ff6a5f;--green:#4cc27a;--line:#2b3d32;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Mukta,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{background:var(--blue);color:var(--blueink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:10px;flex-wrap:wrap}
+.logo{font:800 26px "Bricolage Grotesque",sans-serif}
+nav div{display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:7px 15px;font:600 15px Mukta,sans-serif;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:rgba(255,255,255,.28)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px 0 46px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,58px);font-weight:800}
+.hero p{font-size:19px;max-width:30ch;opacity:.92}
+.board{background:#f7f9f5;color:#16241c;border-radius:10px;padding:16px;border:6px solid #123575;box-shadow:0 0 0 3px var(--gold)}
+.board h2{font-size:19px;margin-bottom:10px}
+.brow{display:grid;grid-template-columns:86px 1fr 62px;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed #b8c4b4;font-size:15px}
+.brow b{font-weight:700}
+.bars{position:relative;height:22px;background:#e0e7dc;border-radius:4px;overflow:hidden}
+.bars i{position:absolute;left:0;top:0;bottom:0;background:var(--red);opacity:.35}
+.bars u{position:absolute;left:0;top:0;bottom:0;background:var(--green);text-decoration:none}
+.brow em{font:800 17px "Bricolage Grotesque";font-style:normal;text-align:right;color:#c8312a}
+.legend{font-size:13px;color:#46564c;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px;vertical-align:-1px}
+.l1:before{background:var(--green)}.l2:before{background:var(--red);opacity:.4}
+section{padding:38px 0}
+section>.wrap>h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 15px Mukta,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{font-size:22px}
+.price{font:800 26px "Bricolage Grotesque";color:var(--green);white-space:nowrap}
+.price small{font:600 13px Mukta;color:var(--mute)}
+.meta{font-size:14.5px;color:var(--mute)}
+.badge{display:inline-block;background:var(--gold);color:#2a1d00;font-weight:700;font-size:13px;padding:2px 9px;border-radius:4px}
+.fair{font-size:14px}
+.meter{height:10px;border-radius:5px;background:var(--red);opacity:.9;position:relative;margin:5px 0;overflow:hidden}
+.meter b{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 14px;font:700 15px Mukta,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.pri{background:var(--blue);color:#fff}.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px}
+.panel h3{font-size:22px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.save{background:var(--green);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;margin-top:12px}
+form{display:grid;gap:10px}
+form label{display:grid;gap:3px;font-weight:600;font-size:15px}
+form .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{padding:26px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero p{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav><span class="logo">Santhe Direct</span><div><a href="#market">Buy fresh</a><a href="#basket">My basket (<span id="bc">0</span>)</a><a href="#sell">Sell your harvest</a></div></nav>
+<div class="hero">
+<div><h1>Today’s mandi prices, straight from the field.</h1><p>See what local farmers have, what they charge, and what you save by skipping the middle. Call or message them directly.</p></div>
+<div class="board" aria-label="Farmer price compared with shop price"><h2>Today’s price board (₹ per kg)</h2><div id="board"></div>
+<div class="legend"><span class="l1">Farmer price</span><span class="l2">Shop price</span></div></div>
+</div></div></header>
+
+<section id="market"><div class="wrap">
+<h2>Fresh from nearby farms</h2>
+<p class="sub">Every listing shows how far the farm is, how long ago the crop was picked, and how much cheaper it is than the shop.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search crop, farmer or village" aria-label="Search">
+<select id="sort" aria-label="Sort by"><option value="near">Nearest first</option><option value="cheap">Cheapest first</option><option value="fresh">Freshest first</option><option value="save">Biggest saving</option></select>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Category"></div>
+<div class="grid" id="list" style="margin-top:16px"></div>
+</div></section>
+
+<section id="basket"><div class="wrap two">
+<div class="panel"><h3>My basket</h3><div id="bk"></div></div>
+<div class="panel"><h3>What you save</h3><p class="sub" style="margin-bottom:0">Compared with the average shop price for the same items.</p><div id="sv"></div></div>
+</div></section>
+
+<section id="sell"><div class="wrap two">
+<div><h2 style="font-size:clamp(26px,4vw,36px)">Farmer? List your harvest in a minute</h2><p class="sub">Add what you have today. Buyers will see it at once and contact you directly. Update the price any time the market moves.</p></div>
+<form class="panel" id="f">
+<label>Your name<input name="farmer" required maxlength="40"></label>
+<div class="r"><label>Village<input name="village" required maxlength="40"></label><label>Phone (10 digits)<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div>
+<div class="r"><label>Crop<input name="crop" required maxlength="30"></label><label>Category<select name="cat"><option>Vegetables</option><option>Fruits</option><option>Greens</option><option>Grains</option></select></label></div>
+<div class="r"><label>Your price (₹/kg)<input name="price" type="number" min="1" step="0.5" required></label><label>Quantity (kg)<input name="qty" type="number" min="1" required></label></div>
+<button class="btn pri" type="submit">Publish listing</button>
+</form>
+</div></section>
+<footer><div class="wrap">Santhe Direct is a demo. Listings and prices shown are sample data; added listings stay in your browser only.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var L=[
+{id:1,crop:"Tomato",cat:"Vegetables",farmer:"Ramesh Gowda",village:"Hoskote",phone:"9876500011",price:18,shop:34,qty:220,km:22,hrs:5},
+{id:2,crop:"Onion",cat:"Vegetables",farmer:"Lakshmi Devi",village:"Doddaballapura",phone:"9876500012",price:22,shop:38,qty:400,km:35,hrs:20},
+{id:3,crop:"Palak (spinach)",cat:"Greens",farmer:"Shivanna",village:"Devanahalli",phone:"9876500013",price:14,shop:30,qty:60,km:30,hrs:3},
+{id:4,crop:"Banana (Yelakki)",cat:"Fruits",farmer:"Mahadevappa",village:"Magadi",phone:"9876500014",price:42,shop:70,qty:150,km:45,hrs:12},
+{id:5,crop:"Ragi",cat:"Grains",farmer:"Nagaraj",village:"Kanakapura",phone:"9876500015",price:36,shop:55,qty:500,km:58,hrs:72},
+{id:6,crop:"Carrot",cat:"Vegetables",farmer:"Sunitha",village:"Chikkaballapur",phone:"9876500016",price:30,shop:52,qty:90,km:55,hrs:9},
+{id:7,crop:"Coriander",cat:"Greens",farmer:"Basavaraj",village:"Anekal",phone:"9876500017",price:25,shop:60,qty:40,km:18,hrs:2},
+{id:8,crop:"Mango (Totapuri)",cat:"Fruits",farmer:"Venkatesh",village:"Srinivaspur",phone:"9876500018",price:38,shop:65,qty:300,km:80,hrs:30},
+{id:9,crop:"Beans",cat:"Vegetables",farmer:"Kavitha",village:"Hoskote",phone:"9876500019",price:40,shop:68,qty:70,km:22,hrs:6},
+{id:10,crop:"Brinjal",cat:"Vegetables",farmer:"Manjunath",village:"Ramanagara",phone:"9876500020",price:20,shop:36,qty:110,km:49,hrs:14}
+];
+var B={},cat="All",nid=100,$=function(s){return document.querySelector(s)};
+try{var s=JSON.parse(localStorage.getItem("sd_user")||"[]");if(Array.isArray(s))L=s.concat(L)}catch(e){}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pct(x){return Math.round((x.shop-x.price)/x.shop*100)}
+function fresh(h){return h<=6?"Picked this morning":h<24?"Picked "+h+" hours ago":"Picked "+Math.round(h/24)+" day(s) ago"}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2200)}
+
+function board(){var top=L.slice().sort(function(a,b){return pct(b)-pct(a)}).slice(0,5);
+$("#board").innerHTML=top.map(function(x){return '<div class="brow"><b>'+esc(x.crop.split(" ")[0])+'</b><div class="bars" title="Farmer ₹'+x.price+' vs shop ₹'+x.shop+'"><i style="width:100%"></i><u style="width:'+(x.price/x.shop*100)+'%"></u></div><em>₹'+x.price+'</em></div>'}).join("")}
+
+function chips(){var cs=["All","Vegetables","Fruits","Greens","Grains"];
+$("#chips").innerHTML=cs.map(function(c){return '<button class="chip" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>'}).join("")}
+
+function list(){var q=$("#q").value.toLowerCase().trim(),s=$("#sort").value;
+var r=L.filter(function(x){return(cat==="All"||x.cat===cat)&&(x.crop+x.farmer+x.village).toLowerCase().indexOf(q)>-1});
+r.sort(function(a,b){return s==="near"?a.km-b.km:s==="cheap"?a.price-b.price:s==="fresh"?a.hrs-b.hrs:pct(b)-pct(a)});
+$("#list").innerHTML=r.length?r.map(function(x){var p=pct(x);return '<article class="card"><div class="hd"><div><h3>'+esc(x.crop)+'</h3><div class="meta">'+esc(x.farmer)+', '+esc(x.village)+' · '+x.km+' km</div></div><div class="price">₹'+x.price+'<small>/kg</small></div></div>'+
+'<div><span class="badge">'+fresh(x.hrs)+'</span></div>'+
+'<div class="fair"><div class="meter" aria-hidden="true"><b style="width:'+(100-p)+'%"></b></div>Shop price ₹'+x.shop+'/kg. You save <b>₹'+(x.shop-x.price)+'/kg ('+p+'%)</b></div>'+
+'<div class="meta">'+x.qty+' kg available</div>'+
+'<div class="acts"><button class="btn pri" data-add="'+x.id+'">Add 1 kg</button><a class="btn sec" href="tel:+91'+esc(x.phone)+'">Call</a></div></article>'}).join(""):'<div class="empty">No listings match. Try another crop, or clear the search.</div>'}
+
+function basket(){var ids=Object.keys(B).filter(function(k){return B[k]>0}),n=0,tot=0,shop=0,g={};
+ids.forEach(function(k){var x=L.find(function(y){return String(y.id)===k});if(!x)return;var q=B[k];n+=q;tot+=q*x.price;shop+=q*x.shop;(g[x.phone]=g[x.phone]||{f:x,items:[]}).items.push({x:x,q:q})});
+$("#bc").textContent=n;
+$("#bk").innerHTML=ids.length?Object.keys(g).map(function(p){var G=g[p],msg="Hello "+G.f.farmer+", I found you on Santhe Direct. I would like: "+G.items.map(function(i){return i.q+" kg "+i.x.crop}).join(", ")+". Is it available today?";
+return '<div><b>'+esc(G.f.farmer)+'</b> <span class="meta">('+esc(G.f.village)+')</span>'+G.items.map(function(i){return '<div class="line"><span>'+esc(i.x.crop)+' · ₹'+i.x.price+'/kg</span><span class="step"><button data-dec="'+i.x.id+'" aria-label="Less">−</button>'+i.q+' kg<button data-add="'+i.x.id+'" aria-label="More">+</button></span></div>'}).join("")+
+'<a class="btn pri" style="margin:8px 0 14px" target="_blank" rel="noopener" href="https://wa.me/91'+esc(p)+'?text='+encodeURIComponent(msg)+'">Send order on WhatsApp</a></div>'}).join(""):'<div class="empty">Your basket is empty. Add crops from the list above.</div>';
+$("#sv").innerHTML=n?'<div class="line"><span>You pay farmers</span><b>₹'+tot+'</b></div><div class="line"><span>Same items at the shop</span><b>₹'+shop+'</b></div><div class="save">You save ₹'+(shop-tot)+' ('+Math.round((shop-tot)/shop*100)+'%)</div>':'<div class="empty" style="margin-top:14px">Add items to see your saving.</div>'}
+
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+if(t.dataset.c){cat=t.dataset.c;chips();list()}
+if(t.dataset.add){var id=t.dataset.add,x=L.find(function(y){return String(y.id)===id});if((B[id]||0)<x.qty){B[id]=(B[id]||0)+1;basket();toast("Added "+x.crop+" to basket")}else toast("No more stock for "+x.crop)}
+if(t.dataset.dec){B[t.dataset.dec]=Math.max(0,(B[t.dataset.dec]||0)-1);basket()}});
+$("#q").addEventListener("input",list);$("#sort").addEventListener("change",list);
+$("#f").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target),n={id:nid++,crop:d.get("crop").trim(),cat:d.get("cat"),farmer:d.get("farmer").trim(),village:d.get("village").trim(),phone:d.get("phone"),price:+d.get("price"),qty:+d.get("qty"),km:5,hrs:1};
+var ref={Vegetables:36,Fruits:60,Greens:40,Grains:50}[n.cat];n.shop=Math.max(Math.round(n.price*1.6),Math.round(n.price+ref*0.2));
+L.unshift(n);try{var u=JSON.parse(localStorage.getItem("sd_user")||"[]");u.unshift(n);localStorage.setItem("sd_user",JSON.stringify(u))}catch(x){}
+e.target.reset();board();list();toast("Listing published: "+n.crop);location.hash="market"});
+board();chips();list();basket();
+</script>
+</body>
+</html>
